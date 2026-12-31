@@ -1,0 +1,11 @@
+:root {
+  --font-display:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif, Apple Color Emoji, Segoe UI Emoji,
+    Noto Color Emoji;
+  --font-rounded: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Varela Round', system-ui, sans-serif;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}

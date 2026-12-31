@@ -1,0 +1,20 @@
+# Settings for the 400 app on top of Supabase's official docker-compose.yml.
+# install.sh adds this file to COMPOSE_FILE in .env, so `docker compose` picks it up.
+
+services:
+  auth:
+    environment:
+      # Sign-in emails carry a 6-digit code (templates are served by the web site)
+      GOTRUE_MAILER_OTP_LENGTH: 6
+      GOTRUE_MAILER_OTP_EXP: 3600
+      GOTRUE_MAILER_SECURE_EMAIL_CHANGE_ENABLED: "false"
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: ${EMAIL_TEMPLATES_URL}/magic_link.html
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: ${EMAIL_TEMPLATES_URL}/confirmation.html
+      GOTRUE_MAILER_TEMPLATES_EMAIL_CHANGE: ${EMAIL_TEMPLATES_URL}/email_change.html
+      GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: "Your 400 code"
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: "Your 400 code"
+      GOTRUE_MAILER_SUBJECTS_EMAIL_CHANGE: "Your 400 code"
+
+  functions:
+    environment:
+      PUSH_SECRET: ${PUSH_SECRET}
