@@ -5,7 +5,8 @@ import assert from 'node:assert/strict';
 import { before, describe, test } from 'node:test';
 import { createClient } from '@supabase/supabase-js';
 
-const status = JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+// Point SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY at any stack, or use `supabase start`
+const status = process.env.SUPABASE_URL ? {} : JSON.parse(execSync('npx supabase status -o json', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
 const URL = process.env.SUPABASE_URL ?? status.API_URL;
 const ANON = process.env.SUPABASE_ANON_KEY ?? status.ANON_KEY;
 const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY ?? status.SERVICE_ROLE_KEY;

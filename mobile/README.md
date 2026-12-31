@@ -34,6 +34,10 @@ npm run test:e2e       # builds the web app and plays a whole game in Chromium (
 
 ## Going live
 
+**Own server (aaPanel / any Linux with Docker):** follow [`deploy/server/README.md`](deploy/server/README.md). It installs the backend and the web app with one script.
+
+**Or Supabase cloud:**
+
 1. **Supabase:** create a project at supabase.com, then run:
    ```bash
    npx supabase link --project-ref <ref>
