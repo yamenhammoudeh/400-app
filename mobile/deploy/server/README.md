@@ -77,6 +77,24 @@ Then check:
 - `https://400.arba3mye.com` opens the app.
 - `https://api.arba3mye.com/auth/v1/health` shows a short JSON message.
 
+## 5. iPhone app → TestFlight
+
+In the same Terminal, run:
+
+```bash
+sudo bash /opt/fourhundred/app/mobile/deploy/server/build-ios.sh
+```
+
+It asks you to:
+1. Log in to **Expo**. A free account from expo.dev is enough.
+2. Confirm creating the project. Answer **Y**.
+3. Log in with your **Apple ID** and type the 6-digit code that appears on your iPhone.
+4. Let EAS create the app's certificates and the App Store Connect entry. Answer **Y** to each question.
+
+The build itself runs on Expo's Macs and takes about 15–25 minutes. You can close the terminal once it says the build is queued. After Apple processes the upload (about 10–30 more minutes), the app appears in App Store Connect → **TestFlight**. Add yourself as an internal tester there, then install it on your iPhone with Apple's TestFlight app.
+
+For later versions, run the same command again; the build number goes up automatically.
+
 ## Email sign-in codes (optional, can be done later)
 
 Guests can play without email. To let people save their profile with an email code, the server needs an SMTP account. This can be your domain's mailbox or a free service such as Brevo (300 emails a day). Add the account details when you run the installer:
